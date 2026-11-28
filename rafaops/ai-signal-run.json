@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "system": "ai-signal",
-  "startedAt": "2026-11-27T18:04:31.222Z",
+  "startedAt": "2026-11-28T16:47:33.974Z",
   "status": "failed",
   "models": {
     "selection": "deepseek-v4-flash",
@@ -9,35 +9,16 @@
     "supervisor": "glm-5.2",
     "fallback": "deepseek-v4-flash"
   },
-  "attempts": [
-    {
-      "task": "select-top-10",
-      "role": "worker",
-      "model": "deepseek-v4-flash",
-      "attempt": 1,
-      "status": "failed",
-      "durationMs": 161,
-      "error": "OpenCode: This API key has expired. Create a new API key in OpenCode Console and replace it in your client or secret store. Signing in again will not renew this key. Manage your API keys at https://opencode.ai/console/account#api-keys."
-    },
-    {
-      "task": "select-top-10",
-      "role": "supervisor",
-      "model": "glm-5.2",
-      "attempt": 1,
-      "status": "failed",
-      "durationMs": 103,
-      "error": "OpenCode: This API key has expired. Create a new API key in OpenCode Console and replace it in your client or secret store. Signing in again will not renew this key. Manage your API keys at https://opencode.ai/console/account#api-keys."
-    }
-  ],
+  "attempts": [],
   "recoveries": [],
-  "finishedAt": "2026-11-27T18:04:32.507Z",
-  "durationMs": 1285,
+  "finishedAt": "2026-11-28T16:48:05.703Z",
+  "durationMs": 31729,
   "error": {
-    "message": "[select-top-10] worker, supervisor and fallback failed: OpenCode: This API key has expired. Create a new API key in OpenCode Console and replace it in your client or secret store. Signing in again will not renew this key. Manage your API keys at https://opencode.ai/console/account#api-keys."
+    "message": "Only 0 stories were found"
   },
   "metrics": {
-    "modelCalls": 2,
-    "failedAttempts": 2,
+    "modelCalls": 0,
+    "failedAttempts": 0,
     "supervisedRecoveries": 0,
     "totalTokens": 0
   }
