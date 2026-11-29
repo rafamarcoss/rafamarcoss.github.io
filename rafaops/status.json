@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T14:09:53.543Z",
+  "generatedAt": "2026-11-29T16:53:34.441Z",
   "health": "incident",
   "summary": "RafaOps ha detectado un incidente que requiere revisión.",
   "metrics": {
-    "availability": 50,
+    "availability": 66.7,
     "healthyChecks": 2,
     "totalChecks": 5,
-    "openIncidents": 2,
+    "openIncidents": 1,
     "supervisedRecoveries": 0,
-    "modelCalls": 0,
+    "modelCalls": 2,
     "totalTokens": 0,
-    "lastRunDurationMs": 31729
+    "lastRunDurationMs": 1158
   },
   "checks": [
     {
@@ -21,8 +21,8 @@
       "critical": true,
       "status": "healthy",
       "detail": "HTML y marca verificados",
-      "latencyMs": 239,
-      "checkedAt": "2026-11-29T14:09:53.782Z"
+      "latencyMs": 244,
+      "checkedAt": "2026-11-29T16:53:34.686Z"
     },
     {
       "id": "news-page",
@@ -31,8 +31,8 @@
       "critical": true,
       "status": "healthy",
       "detail": "Archivo de noticias disponible",
-      "latencyMs": 195,
-      "checkedAt": "2026-11-29T14:09:53.790Z"
+      "latencyMs": 212,
+      "checkedAt": "2026-11-29T16:53:34.685Z"
     },
     {
       "id": "feed-integrity",
@@ -40,19 +40,19 @@
       "url": "https://rafaelmarcos.tech/news/feed.json",
       "critical": true,
       "status": "failed",
-      "detail": "Última edición con 1035 h de antigüedad",
+      "detail": "Última edición con 1037 h de antigüedad",
       "latencyMs": 0,
-      "checkedAt": "2026-11-29T14:09:53.596Z"
+      "checkedAt": "2026-11-29T16:53:34.474Z"
     },
     {
       "id": "github-actions",
       "name": "GitHub Actions",
       "critical": false,
-      "status": "failed",
-      "detail": "Última ejecución: failure",
-      "latencyMs": 338,
-      "checkedAt": "2026-11-29T14:09:53.934Z",
-      "url": "https://github.com/rafamarcoss/rafamarcoss.github.io/actions/runs/46167012321"
+      "status": "running",
+      "detail": "Ejecución in_progress",
+      "latencyMs": 362,
+      "checkedAt": "2026-11-29T16:53:34.836Z",
+      "url": "https://github.com/rafamarcoss/rafamarcoss.github.io/actions/runs/46286512183"
     },
     {
       "id": "n8n-private",
@@ -61,7 +61,7 @@
       "status": "private",
       "detail": "Runtime aislado; conector local pendiente",
       "latencyMs": null,
-      "checkedAt": "2026-11-29T14:09:53.543Z",
+      "checkedAt": "2026-11-29T16:53:34.441Z",
       "url": null
     }
   ],
@@ -78,7 +78,7 @@
       "name": "News selector",
       "type": "agent",
       "model": "deepseek-v4-flash",
-      "status": "healthy"
+      "status": "failed"
     },
     {
       "id": "write-spanish-edition",
@@ -125,7 +125,7 @@
   "latestAgentRun": {
     "schemaVersion": 1,
     "system": "ai-signal",
-    "startedAt": "2026-11-28T16:47:33.974Z",
+    "startedAt": "2026-11-29T16:53:33.234Z",
     "status": "failed",
     "models": {
       "selection": "deepseek-v4-flash",
@@ -133,16 +133,35 @@
       "supervisor": "glm-5.2",
       "fallback": "deepseek-v4-flash"
     },
-    "attempts": [],
+    "attempts": [
+      {
+        "task": "select-top-10",
+        "role": "worker",
+        "model": "deepseek-v4-flash",
+        "attempt": 1,
+        "status": "failed",
+        "durationMs": 197,
+        "error": "OpenCode: This API key has expired. Create a new API key in OpenCode Console and replace it in your client or secret store. Signing in again will not renew this key. Manage your API keys at https://opencode.ai/console/account#api-keys."
+      },
+      {
+        "task": "select-top-10",
+        "role": "supervisor",
+        "model": "glm-5.2",
+        "attempt": 1,
+        "status": "failed",
+        "durationMs": 187,
+        "error": "OpenCode: This API key has expired. Create a new API key in OpenCode Console and replace it in your client or secret store. Signing in again will not renew this key. Manage your API keys at https://opencode.ai/console/account#api-keys."
+      }
+    ],
     "recoveries": [],
-    "finishedAt": "2026-11-28T16:48:05.703Z",
-    "durationMs": 31729,
+    "finishedAt": "2026-11-29T16:53:34.392Z",
+    "durationMs": 1158,
     "error": {
-      "message": "Only 0 stories were found"
+      "message": "[select-top-10] worker, supervisor and fallback failed: OpenCode: This API key has expired. Create a new API key in OpenCode Console and replace it in your client or secret store. Signing in again will not renew this key. Manage your API keys at https://opencode.ai/console/account#api-keys."
     },
     "metrics": {
-      "modelCalls": 0,
-      "failedAttempts": 0,
+      "modelCalls": 2,
+      "failedAttempts": 2,
       "supervisedRecoveries": 0,
       "totalTokens": 0
     }
@@ -154,9 +173,10 @@
       "title": "GitHub Actions necesita atención",
       "detail": "Última ejecución: failure",
       "severity": "warning",
-      "status": "open",
+      "status": "resolved",
       "detectedAt": "2026-11-28T16:48:18.680Z",
-      "recovery": "RafaOps volverá a comprobar el servicio en la siguiente ronda."
+      "recovery": "RafaOps volverá a comprobar el servicio en la siguiente ronda.",
+      "resolvedAt": "2026-11-29T16:53:34.441Z"
     },
     {
       "id": "feed-integrity-1795825838240",
@@ -368,6 +388,42 @@
     }
   ],
   "runs": [
+    {
+      "id": "46286512183",
+      "source": "schedule",
+      "startedAt": "2026-11-29T16:53:34.440Z",
+      "finishedAt": "2026-11-29T16:53:34.441Z",
+      "durationMs": 396,
+      "status": "incident",
+      "checks": [
+        {
+          "id": "website",
+          "status": "healthy",
+          "latencyMs": 244
+        },
+        {
+          "id": "news-page",
+          "status": "healthy",
+          "latencyMs": 212
+        },
+        {
+          "id": "feed-integrity",
+          "status": "failed",
+          "latencyMs": 0
+        },
+        {
+          "id": "github-actions",
+          "status": "running",
+          "latencyMs": 362
+        },
+        {
+          "id": "n8n-private",
+          "status": "private",
+          "latencyMs": null
+        }
+      ],
+      "url": "https://github.com/rafamarcoss/rafamarcoss.github.io/actions/runs/46286512183"
+    },
     {
       "id": "46271290000",
       "source": "schedule",
@@ -1051,42 +1107,6 @@
         }
       ],
       "url": "https://github.com/rafamarcoss/rafamarcoss.github.io/actions/runs/45525410047"
-    },
-    {
-      "id": "45470495872",
-      "source": "workflow_run",
-      "startedAt": "2026-11-24T19:28:08.482Z",
-      "finishedAt": "2026-11-24T19:28:08.484Z",
-      "durationMs": 685,
-      "status": "incident",
-      "checks": [
-        {
-          "id": "website",
-          "status": "healthy",
-          "latencyMs": 671
-        },
-        {
-          "id": "news-page",
-          "status": "healthy",
-          "latencyMs": 578
-        },
-        {
-          "id": "feed-integrity",
-          "status": "failed",
-          "latencyMs": 0
-        },
-        {
-          "id": "github-actions",
-          "status": "failed",
-          "latencyMs": 332
-        },
-        {
-          "id": "n8n-private",
-          "status": "private",
-          "latencyMs": null
-        }
-      ],
-      "url": "https://github.com/rafamarcoss/rafamarcoss.github.io/actions/runs/45470495872"
     }
   ]
 }
