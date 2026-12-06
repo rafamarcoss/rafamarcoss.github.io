@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T16:58:16.064Z",
+  "generatedAt": "2026-12-06T16:58:30.337Z",
   "health": "incident",
   "summary": "RafaOps ha detectado un incidente que requiere revisión.",
   "metrics": {
-    "availability": 66.7,
+    "availability": 50,
     "healthyChecks": 2,
     "totalChecks": 5,
-    "openIncidents": 1,
+    "openIncidents": 2,
     "supervisedRecoveries": 0,
     "modelCalls": 2,
     "totalTokens": 0,
@@ -21,8 +21,8 @@
       "critical": true,
       "status": "healthy",
       "detail": "HTML y marca verificados",
-      "latencyMs": 249,
-      "checkedAt": "2026-12-06T16:58:16.313Z"
+      "latencyMs": 255,
+      "checkedAt": "2026-12-06T16:58:30.592Z"
     },
     {
       "id": "news-page",
@@ -31,8 +31,8 @@
       "critical": true,
       "status": "healthy",
       "detail": "Archivo de noticias disponible",
-      "latencyMs": 216,
-      "checkedAt": "2026-12-06T16:58:16.312Z"
+      "latencyMs": 208,
+      "checkedAt": "2026-12-06T16:58:30.603Z"
     },
     {
       "id": "feed-integrity",
@@ -42,16 +42,16 @@
       "status": "failed",
       "detail": "Última edición con 1205 h de antigüedad",
       "latencyMs": 0,
-      "checkedAt": "2026-12-06T16:58:16.096Z"
+      "checkedAt": "2026-12-06T16:58:30.396Z"
     },
     {
       "id": "github-actions",
       "name": "GitHub Actions",
       "critical": false,
-      "status": "running",
-      "detail": "Ejecución in_progress",
-      "latencyMs": 275,
-      "checkedAt": "2026-12-06T16:58:16.372Z",
+      "status": "failed",
+      "detail": "Última ejecución: failure",
+      "latencyMs": 271,
+      "checkedAt": "2026-12-06T16:58:30.667Z",
       "url": "https://github.com/rafamarcoss/rafamarcoss.github.io/actions/runs/47676215502"
     },
     {
@@ -61,7 +61,7 @@
       "status": "private",
       "detail": "Runtime aislado; conector local pendiente",
       "latencyMs": null,
-      "checkedAt": "2026-12-06T16:58:16.064Z",
+      "checkedAt": "2026-12-06T16:58:30.337Z",
       "url": null
     }
   ],
@@ -167,6 +167,16 @@
     }
   },
   "incidents": [
+    {
+      "id": "github-actions-1796576310667",
+      "checkId": "github-actions",
+      "title": "GitHub Actions necesita atención",
+      "detail": "Última ejecución: failure",
+      "severity": "warning",
+      "status": "open",
+      "detectedAt": "2026-12-06T16:58:30.337Z",
+      "recovery": "RafaOps volverá a comprobar el servicio en la siguiente ronda."
+    },
     {
       "id": "github-actions-1796490176055",
       "checkId": "github-actions",
@@ -374,20 +384,45 @@
       "detectedAt": "2026-11-17T17:33:33.195Z",
       "recovery": "RafaOps volverá a comprobar el servicio en la siguiente ronda.",
       "resolvedAt": "2026-11-18T17:09:47.469Z"
-    },
-    {
-      "id": "github-actions-1794853240244",
-      "checkId": "github-actions",
-      "title": "GitHub Actions necesita atención",
-      "detail": "Última ejecución: failure",
-      "severity": "warning",
-      "status": "resolved",
-      "detectedAt": "2026-11-16T18:20:39.565Z",
-      "recovery": "RafaOps volverá a comprobar el servicio en la siguiente ronda.",
-      "resolvedAt": "2026-11-17T17:33:09.358Z"
     }
   ],
   "runs": [
+    {
+      "id": "47676244464",
+      "source": "workflow_run",
+      "startedAt": "2026-12-06T16:58:30.336Z",
+      "finishedAt": "2026-12-06T16:58:30.337Z",
+      "durationMs": 331,
+      "status": "incident",
+      "checks": [
+        {
+          "id": "website",
+          "status": "healthy",
+          "latencyMs": 255
+        },
+        {
+          "id": "news-page",
+          "status": "healthy",
+          "latencyMs": 208
+        },
+        {
+          "id": "feed-integrity",
+          "status": "failed",
+          "latencyMs": 0
+        },
+        {
+          "id": "github-actions",
+          "status": "failed",
+          "latencyMs": 271
+        },
+        {
+          "id": "n8n-private",
+          "status": "private",
+          "latencyMs": null
+        }
+      ],
+      "url": "https://github.com/rafamarcoss/rafamarcoss.github.io/actions/runs/47676244464"
+    },
     {
       "id": "47676215502",
       "source": "schedule",
@@ -1071,42 +1106,6 @@
         }
       ],
       "url": "https://github.com/rafamarcoss/rafamarcoss.github.io/actions/runs/46600475794"
-    },
-    {
-      "id": "46514398896",
-      "source": "workflow_run",
-      "startedAt": "2026-11-30T21:13:36.314Z",
-      "finishedAt": "2026-11-30T21:13:36.315Z",
-      "durationMs": 502,
-      "status": "incident",
-      "checks": [
-        {
-          "id": "website",
-          "status": "healthy",
-          "latencyMs": 378
-        },
-        {
-          "id": "news-page",
-          "status": "healthy",
-          "latencyMs": 311
-        },
-        {
-          "id": "feed-integrity",
-          "status": "failed",
-          "latencyMs": 0
-        },
-        {
-          "id": "github-actions",
-          "status": "failed",
-          "latencyMs": 406
-        },
-        {
-          "id": "n8n-private",
-          "status": "private",
-          "latencyMs": null
-        }
-      ],
-      "url": "https://github.com/rafamarcoss/rafamarcoss.github.io/actions/runs/46514398896"
     }
   ]
 }
